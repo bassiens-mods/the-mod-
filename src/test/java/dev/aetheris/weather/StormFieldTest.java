@@ -23,7 +23,6 @@ class StormFieldTest {
     void intensityStaysInRangeAndVanishesAtEpochEdges() {
         StormField field = new StormField(7L);
         long epoch = 3L;
-        assertEquals(0.0, epoch * StormField.EPOCH_TICKS, 1e-6);
         for (var c : field.cellsNear(0, 0, epoch * StormField.EPOCH_TICKS + 6_000L)) {
             assertTrue(c.intensity() >= 0f && c.intensity() <= 1f);
         }

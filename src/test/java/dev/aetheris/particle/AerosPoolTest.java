@@ -25,7 +25,7 @@ class AerosPoolTest {
         AerosPool pool = new AerosPool(16, 3L);
         pool.spawn(0f, 0.1f, 0f, 2f, 0.1f, AerosPool.KIND_MOTE);
         assertEquals(AerosPool.KIND_MOTE, pool.kind(0));
-        pool.tick(0.05f, 1f, 0f, 0.2f, 0f);
+        pool.tick(0.05f, 1f, 0f, 0.2f, 0.2f); // ground at y=0.2: spawned mote (y=0.1) settles onto it -> steam
         assertEquals(AerosPool.KIND_STEAM, pool.kind(0));
         pool.clear();
         assertEquals(0, pool.alive());

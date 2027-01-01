@@ -35,6 +35,6 @@ public final class ConfigSanitizer {
     }
 
     public static String sanitizePreset(String requested) {
-        return Preset.fromName(requested, Preset.BALANCED).name();
+        return Preset.fromName(requested, Preset.BALANCED).name().toLowerCase(java.util.Locale.ROOT);
     }
 }

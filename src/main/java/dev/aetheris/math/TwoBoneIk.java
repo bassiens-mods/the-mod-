@@ -25,8 +25,9 @@ public final class TwoBoneIk {
         float a = (upper * upper - lower * lower + d * d) / (2f * d);
         float h = (float) Math.sqrt(Math.max(0f, upper * upper - a * a));
 
-        // Pole direction projected orthogonal to root->end.
-        float ux = dx * inv, uy = dy * inv, uz = dz * inv;
+        // Unit direction root->end (inv already scaled delta to clamped length d for the end point).
+        float invDist = dist > 1e-6f ? 1f / dist : 0f;
+        float ux = dx * invDist, uy = dy * invDist, uz = dz * invDist;
         float px = pole[0] - root[0], py = pole[1] - root[1], pz = pole[2] - root[2];
         float dot = px * ux + py * uy + pz * uz;
         px -= dot * ux; py -= dot * uy; pz -= dot * uz;
