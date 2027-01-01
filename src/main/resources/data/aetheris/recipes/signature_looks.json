@@ -1,0 +1,22 @@
+[
+  {"id":"cinder_at_sunset","name":"Cinder at Sunset","shaders":{"persona_rim":0.9,"anisotropic_hair":0.8,"wing_iridescence":0.7,"crepuscular_god_rays":0.8,"aurora_curtain":0.0}},
+  {"id":"luna_wolf_aurora_snow","name":"Luna-Wolf in Aurora Snow","shaders":{"fur_shell":1.0,"snow_ice":0.9,"aurora_curtain":0.8,"persona_rim":0.6}},
+  {"id":"cathedral_noon","name":"Cathedral Noon","shaders":{"stained_glass":1.0,"crepuscular_god_rays":0.9,"cinematic_bokeh":0.7}},
+  {"id":"storm_supercell","name":"Storm Supercell","shaders":{"volumetric_clouds":1.0,"lightning_ion":0.8,"ocean_caustics":0.6}},
+  {"id":"deep_dark_sonar","name":"Deep Dark Sonar","shaders":{"sculk_wave":1.0,"ore_pulse":0.8,"crepuscular_god_rays":0.0}},
+  {"id":"nether_lake","name":"Nether Lake","shaders":{"lava_crust":1.0,"heat_haze":0.9,"crystal_dispersion":0.4}},
+  {"id":"end_nebula_duel","name":"End Nebula Duel","shaders":{"end_nebula":1.0,"wing_iridescence":0.8,"lightning_ion":0.5}},
+  {"id":"clockwork_workshop","name":"Clockwork Workshop","shaders":{"stained_glass":0.6,"crystal_dispersion":0.7,"liquid_glass":0.8}},
+  {"id":"rimehorn_blizzard","name":"Rimehorn Blizzard","shaders":{"snow_ice":1.0,"fur_shell":0.7,"volumetric_clouds":0.9}},
+  {"id":"astral_witch_night","name":"Astral Witch Night","shaders":{"aurora_curtain":0.9,"anisotropic_hair":0.7,"crystal_dispersion":0.6}},
+  {"id":"sovereign_throne_room","name":"Sovereign Throne Room","shaders":{"stained_glass":1.0,"persona_rim":0.8,"crepuscular_god_rays":0.7}},
+  {"id":"wild_court_campfire","name":"Wild Court Campfire","shaders":{"fur_shell":0.9,"persona_rim":0.5,"lightning_ion":0.0}},
+  {"id":"bioluminescent_surf","name":"Bioluminescent Surf","shaders":{"ocean_caustics":1.0,"aurora_curtain":0.5,"petal_vortex":0.4}},
+  {"id":"frostbound_dawn","name":"Frostbound Dawn","shaders":{"snow_ice":1.0,"crepuscular_god_rays":0.8,"volumetric_clouds":0.6}},
+  {"id":"tidecaller_reef","name":"Tidecaller Reef","shaders":{"ocean_caustics":1.0,"crystal_dispersion":0.6,"wing_iridescence":0.5}},
+  {"id":"cogsmith_factory","name":"Cogsmith Factory","shaders":{"heat_haze":0.7,"liquid_glass":0.8,"lava_crust":0.4}},
+  {"id":"bloomwalker_grove","name":"Bloomwalker Grove","shaders":{"petal_vortex":1.0,"anisotropic_hair":0.6,"crepuscular_god_rays":0.6}},
+  {"id":"starfall_meteor_night","name":"Starfall Meteor Night","shaders":{"aurora_curtain":1.0,"lightning_ion":0.6,"wing_iridescence":0.7}},
+  {"id":"echobound_city","name":"Echobound City","shaders":{"liquid_glass":1.0,"sculk_wave":0.7,"crystal_dispersion":0.5}},
+  {"id":"godly_everything","name":"Godly Everything (CI stress)","shaders":{"aurora_curtain":1.0,"volumetric_clouds":1.0,"crepuscular_god_rays":1.0,"ocean_caustics":1.0,"lava_crust":1.0,"ore_pulse":1.0,"sculk_wave":1.0,"stained_glass":1.0,"heat_haze":1.0,"snow_ice":1.0,"persona_rim":1.0,"anisotropic_hair":1.0,"fur_shell":1.0,"wing_iridescence":1.0,"crystal_dispersion":1.0,"lightning_ion":1.0,"petal_vortex":1.0,"liquid_glass":1.0,"cinematic_bokeh":1.0}}
+]

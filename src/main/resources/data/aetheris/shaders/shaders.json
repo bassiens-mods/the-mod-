@@ -1,0 +1,25 @@
+[
+  {"id":"aurora_curtain","title":"Aurora Curtain Raymarch","family":"sky","costMs":0.45,"defaultEnabled":true,"safeMode":"static","uniforms":{"uIntensity":0.7,"uBands":3.0},"glslFile":"aurora_curtain.fsh","notes":"Dual-lobe vertical curtain with photosensitivity static fallback."},
+  {"id":"volumetric_clouds","title":"Volumetric Cumulus & Storm Clouds","family":"sky","costMs":1.20,"defaultEnabled":true,"safeMode":"reduced","uniforms":{"uSteps":12.0,"uDensity":0.85},"glslFile":null,"notes":"Beer-Powder raymarch; steps scale with active preset."},
+  {"id":"crepuscular_god_rays","title":"Crepuscular God Rays","family":"sky","costMs":0.65,"defaultEnabled":true,"safeMode":"reduced","uniforms":{"uScatter":0.6},"glslFile":null,"notes":"Radial scattering gated on sky ownership."},
+  {"id":"end_nebula","title":"End Nebula & Gravitational Lens","family":"sky","costMs":0.35,"defaultEnabled":false,"safeMode":"static","uniforms":{"uWarp":0.25},"glslFile":null,"notes":"End-dimension only; off by default in Overworld."},
+
+  {"id":"ocean_caustics","title":"Ocean Surface & Underwater Caustics","family":"world_fluid","costMs":0.40,"defaultEnabled":true,"safeMode":"reduced","uniforms":{"uCausticScale":1.4},"glslFile":null,"notes":"Voronoi caustics beneath water surface."},
+  {"id":"lava_crust","title":"Lava Crust & Magma Flow","family":"world_fluid","costMs":0.30,"defaultEnabled":true,"safeMode":"reduced","uniforms":{"uCrust":0.55},"glslFile":null,"notes":"Cellular cooling plates over Planckian ramp."},
+  {"id":"ore_pulse","title":"Subsurface Glowing Ore Pulse","family":"world_fluid","costMs":0.20,"defaultEnabled":true,"safeMode":"reduced","uniforms":{"uPulseHz":0.35,"uHighVis":0.0},"glslFile":"ore_pulse.fsh","notes":"Colorblind High-Vis profile adjusts hue, never hides vanilla cracks."},
+  {"id":"sculk_wave","title":"Sculk Sonic Wave","family":"world_fluid","costMs":0.25,"defaultEnabled":true,"safeMode":"reduced","uniforms":{"uRadius":8.0},"glslFile":null,"notes":"Depth-tested ring; never reveals occluded entities."},
+  {"id":"stained_glass","title":"Stained Glass Light Projection","family":"world_fluid","costMs":0.15,"defaultEnabled":true,"safeMode":"reduced","uniforms":{"uSaturation":0.8},"glslFile":null,"notes":"Sun-angle-projected caustic pattern."},
+  {"id":"heat_haze","title":"Heat Haze Refraction","family":"world_fluid","costMs":0.20,"defaultEnabled":true,"safeMode":"reduced","uniforms":{"uAmplitude":0.15},"glslFile":null,"notes":"Reduced amplitude in Motion Comfort mode."},
+  {"id":"snow_ice","title":"Snow Sparkle & Ice Fresnel","family":"world_fluid","costMs":0.15,"defaultEnabled":true,"safeMode":"reduced","uniforms":{"uSparkle":0.5},"glslFile":null,"notes":"Hard flash cap in photosensitivity mode."},
+
+  {"id":"persona_rim","title":"Persona Rim Light (Anime Cel Edge)","family":"character","costMs":0.30,"defaultEnabled":true,"safeMode":"reduced","uniforms":{"uWidth":0.35,"uTint":1.0},"glslFile":"persona_rim.fsh","notes":"Depth-tested; compliance with invisibility effects."},
+  {"id":"anisotropic_hair","title":"Anisotropic Hair Highlight","family":"character","costMs":0.20,"defaultEnabled":true,"safeMode":"reduced","uniforms":{"uGloss":0.7},"glslFile":null,"notes":"Dual-band Kajiya-Kay style highlight."},
+  {"id":"fur_shell","title":"Fur Shell & Fluff Rim","family":"character","costMs":0.55,"defaultEnabled":true,"safeMode":"reduced","uniforms":{"uLayers":6.0,"uLength":0.4},"glslFile":"fur_shell.fsh","notes":"Shell layers scale down on handheld profiles."},
+  {"id":"wing_iridescence","title":"Wing Membrane Iridescence","family":"character","costMs":0.25,"defaultEnabled":true,"safeMode":"reduced","uniforms":{"uShift":0.6},"glslFile":null,"notes":"Slow film-thickness drift; capped flash rate."},
+  {"id":"crystal_dispersion","title":"Crystal & Diamond Dispersion","family":"character","costMs":0.20,"defaultEnabled":true,"safeMode":"reduced","uniforms":{"uIor":1.45},"glslFile":null,"notes":"Three-channel chromatic offset."},
+
+  {"id":"lightning_ion","title":"Lightning Ion Trail & Flash Bloom","family":"fx_post","costMs":0.30,"defaultEnabled":true,"safeMode":"off","uniforms":{"uBloom":0.6},"glslFile":null,"notes":"Hard disabled in photosensitivity safe mode (<=3 flashes/s)."},
+  {"id":"petal_vortex","title":"Petal & Leaf Vortex Particles","family":"fx_post","costMs":0.25,"defaultEnabled":true,"safeMode":"reduced","uniforms":{"uSwirl":0.8},"glslFile":null,"notes":"Curl-noise advected; amplitude reduced in Motion Comfort."},
+  {"id":"liquid_glass","title":"Liquid Glass GUI","family":"fx_post","costMs":0.35,"defaultEnabled":true,"safeMode":"reduced","uniforms":{"uBlur":4.0,"uOpacity":0.65},"glslFile":"liquid_glass.fsh","notes":"Solid background fallback always available."},
+  {"id":"cinematic_bokeh","title":"Cinematic Bokeh & Film Halation","family":"fx_post","costMs":1.20,"defaultEnabled":false,"safeMode":"reduced","uniforms":{"uAperture":2.8,"uGrain":0.08},"glslFile":null,"notes":"Photo Mode / spyglass only; never active during normal play."}
+]

@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "description": "Machine-readable forbidden capability registry (F-2702). Enforced by scripts/charter_gate.py.",
+  "bannedCapabilities": [
+    "killaura", "aimbot", "xray", "esp", "reach", "anti-knockback",
+    "fly", "speed", "step", "no-fall", "auto-click", "auto-place",
+    "auto-break", "container-peek", "ping-spoof", "hitbox-expansion",
+    "world-download", "seed-cracking", "farm-automation", "chat-automation",
+    "alt-account-tooling", "telemetry"
+  ],
+  "bannedJavaPatterns": [
+    { "id": "velocity-write", "regex": "\\.setDeltaMovement\\s*\\(", "note": "F-2707 no movement authority" },
+    { "id": "teleport-write", "regex": "\\.teleportTo\\s*\\(", "note": "F-2707 no movement authority" },
+    { "id": "ability-grant", "regex": "\\.getAbilities\\s*\\(\\)\\.(flying|mayfly|invulnerable)\\s*=", "note": "F-2704 no ability writes" },
+    { "id": "attribute-write", "regex": "\\.getAttribute\\s*\\([^)]*\\)\\s*\\.setBaseValue", "note": "F-2704 no attribute writes" },
+    { "id": "packet-forgery", "regex": "connection\\.send\\s*\\(\\s*new\\s+(Serverbound|Clientbound)(Move|Use|Attack|Interact|PlayerAction)", "note": "F-2703 no synthesized gameplay packets" },
+    { "id": "reflection-server-internals", "regex": "Class\\.forName\\s*\\(\\s*\"net\\.minecraft\\.server\\.", "note": "F-2709 no reflection into server internals" },
+    { "id": "telemetry-http", "regex": "java\\.net\\.http\\.HttpClient|HttpURLConnection", "note": "F-2717 no phone-home" }
+  ],
+  "allowedMixins": [
+    "GameRendererMixin"
+  ]
+}
