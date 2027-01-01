@@ -51,6 +51,11 @@ tasks.withType(JavaCompile).configureEach {
     it.options.encoding = 'UTF-8'
 }
 
+// Mixin class-name validation (Loom does not auto-register this task).
+tasks.register('validateMixinNames', net.fabricmc.loom.task.ValidateMixinNameTask) {
+    source(sourceSets.main.output, sourceSets.client.output)
+}
+
 test {
     useJUnitPlatform()
     testLogging {
