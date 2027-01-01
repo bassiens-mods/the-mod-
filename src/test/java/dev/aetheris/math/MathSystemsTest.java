@@ -5,6 +5,10 @@ import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
 class MathSystemsTest {
+    private static float len3(float x, float y, float z) {
+        return (float) Math.sqrt(x * x + y * y + z * z);
+    }
+
     @Test
     void curlNoiseIsDeterministicAndNearDivergenceFree() {
         CurlNoise noise = new CurlNoise(1234L);
@@ -61,8 +65,8 @@ class MathSystemsTest {
         float[] pole = {0f, 0f, 1f};
         float[] out = new float[6];
         TwoBoneIk.solve(root, target, 2f, 2f, pole, out);
-        assertEquals(2f, (float) Math.hypot(out[0] - root[0], out[1] - root[1], out[2] - root[2]), 0.01f);
-        assertEquals(2f, (float) Math.hypot(out[3] - out[0], out[4] - out[1], out[5] - out[2]), 0.01f);
+        assertEquals(2f, len3(out[0] - root[0], out[1] - root[1], out[2] - root[2]), 0.01f);
+        assertEquals(2f, len3(out[3] - out[0], out[4] - out[1], out[5] - out[2]), 0.01f);
 
         // Unreachable target clamps exactly to maxReach.
         TwoBoneIk.solve(root, new float[]{99f, 0f, 0f}, 2f, 2f, pole, out);
