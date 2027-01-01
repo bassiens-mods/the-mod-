@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "id": "aetheris",
+  "version": "${version}",
+  "name": "Project Aetheris: Living Atmosphere",
+  "description": "Deterministic moving weather fronts, adaptive quality, GPU-style particle simulation and a data-driven shader forge for Minecraft 1.21.11 Fabric. Client-side first, vanilla-server compatible.",
+  "authors": ["bassiens-mods"],
+  "license": "MIT",
+  "environment": "*",
+  "entrypoints": {
+    "main": ["dev.aetheris.Aetheris"],
+    "client": ["dev.aetheris.client.AetherisClient"]
+  },
+  "mixins": [
+    { "config": "aetheris.client.mixins.json", "environment": "client" }
+  ],
+  "depends": {
+    "fabricloader": ">=0.17.0",
+    "minecraft": "~1.21.11",
+    "java": ">=21",
+    "fabric-api": "*"
+  },
+  "suggests": {
+    "sodium": "*",
+    "modmenu": "*"
+  }
+}
