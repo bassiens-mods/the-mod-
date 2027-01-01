@@ -1,6 +1,7 @@
 package dev.aetheris.client;
 
 import com.mojang.brigadier.CommandDispatcher;
+import com.mojang.brigadier.arguments.StringArgumentType;
 import dev.aetheris.Aetheris;
 import dev.aetheris.bench.BenchReport;
 import dev.aetheris.bench.BenchScenes;
@@ -54,7 +55,7 @@ public final class AetherisClient implements ClientModInitializer {
                 (payload, context) -> CELLS.upsertAuthoritative(payload));
 
         ClientPlayConnectionEvents.JOIN.register((handler, sender, client) -> {
-            if (client.level != null) CELLS.setLocalSeed(client.level.getSeed());
+            if (client.level != null) CELLS.setLocalSeed(localWorldSeed(client.level));
         });
 
         ClientPlayConnectionEvents.DISCONNECT.register((handler, client) -> {
@@ -112,7 +113,7 @@ public final class AetherisClient implements ClientModInitializer {
             long dayPhase = Math.floorMod(client.level.getDayTime(), 24_000L);
             boolean night = dayPhase > 12_000L && dayPhase < 23_000L;
             EmissionProfile profile = EmissionProfile.select("plains", intensity, night);
-            long worldSeed = client.level.getSeed();
+            long worldSeed = localWorldSeed(client.level);
             if (windField == null || windSeed != worldSeed) {
                 windField = new WindField(worldSeed);
                 windSeed = worldSeed;
@@ -148,6 +149,15 @@ public final class AetherisClient implements ClientModInitializer {
         }
     }
 
+    /**
+     * Stable visual-only seed for the local deterministic fallback. The client does not expose
+     * the server world seed in 1.21.11 (ServerLevel-only), so derive from the dimension id;
+     * authoritative server cells override this whenever the bridge is active.
+     */
+    private static long localWorldSeed(net.minecraft.client.multiplayer.ClientLevel level) {
+        return 31L * level.dimension().identifier().toString().hashCode() + 0xAE7E155L;
+    }
+
     private record BenchState(BenchScenes scene, int frames, int startSamples) {}
 
     private static void registerCommands(
@@ -156,16 +166,16 @@ public final class AetherisClient implements ClientModInitializer {
         dispatcher.register(ClientCommandManager.literal("aetheris")
                 .then(ClientCommandManager.literal("bench")
                         .then(ClientCommandManager.argument("scene",
-                                net.minecraft.commands.arguments.StringArgumentType.word())
+                                StringArgumentType.word())
                                 .executes(cmd -> startBench(cmd.getSource(),
                                         BenchScenes.fromId(
-                                                net.minecraft.commands.arguments.StringArgumentType.getString(cmd, "scene")),
+                                                StringArgumentType.getString(cmd, "scene")),
                                         120))
                                 .then(ClientCommandManager.argument("frames",
                                                 com.mojang.brigadier.arguments.IntegerArgumentType.integer(20, 600))
                                         .executes(cmd -> startBench(cmd.getSource(),
                                                 BenchScenes.fromId(
-                                                        net.minecraft.commands.arguments.StringArgumentType.getString(cmd, "scene")),
+                                                        StringArgumentType.getString(cmd, "scene")),
                                                 com.mojang.brigadier.arguments.IntegerArgumentType.getInteger(cmd, "frames"))))))
                 .then(ClientCommandManager.literal("config").executes(cmd -> {
                     cmd.getSource().getClient().setScreen(new ConfigScreen(
@@ -179,9 +189,9 @@ public final class AetherisClient implements ClientModInitializer {
                 }))
                 .then(ClientCommandManager.literal("quality")
                         .then(ClientCommandManager.argument("preset",
-                                net.minecraft.commands.arguments.StringArgumentType.word())
+                                StringArgumentType.word())
                                 .executes(cmd -> {
-                                    String name = net.minecraft.commands.arguments.StringArgumentType.getString(cmd, "preset");
+                                    String name = StringArgumentType.getString(cmd, "preset");
                                     Preset parsed = Preset.fromName(name, null);
                                     if (parsed == null) {
                                         cmd.getSource().sendError(Component.literal("Unknown preset: " + name));

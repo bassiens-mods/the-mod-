@@ -76,7 +76,7 @@ public final class ConfigScreen extends Screen {
 
     @Override
     public void render(GuiGraphics graphics, int mouseX, int mouseY, float delta) {
-        this.renderBackground(graphics, delta);
+        this.renderBackground(graphics, mouseX, mouseY, delta);
         graphics.drawCenteredString(this.font, this.title, this.width / 2, 24, 0xE6F5FF);
         graphics.drawCenteredString(this.font,
                 Component.literal("Accessibility overrides always win. Vanilla readability untouched."),
