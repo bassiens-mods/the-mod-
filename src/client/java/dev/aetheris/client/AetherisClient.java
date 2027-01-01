@@ -35,6 +35,8 @@ public final class AetherisClient implements ClientModInitializer {
 
     private static BenchState pendingBench;
     private static ShaderRegistry shaders = new ShaderRegistry();
+    private static WindField windField;
+    private static long windSeed = Long.MIN_VALUE;
 
     public static WeatherCellCache cells() { return CELLS; }
     public static AerosPool particles() { return PARTICLES; }
@@ -107,10 +109,15 @@ public final class AetherisClient implements ClientModInitializer {
         ClientConfig.Data cfg = ClientConfig.get();
         if (cfg.stormVisuals) {
             float intensity = CELLS.intensityAt(client.player.getX(), client.player.getZ());
-            EmissionProfile profile = EmissionProfile.select("plains", intensity,
-                    client.level.getSkyAngle(0f) > 0.5f);
-            WindField wind = new WindField(client.level.getSeed());
-            float[] w = wind.sample(client.player.getX(), client.player.getZ(), gameTime, CELLS.cells());
+            long dayPhase = Math.floorMod(client.level.getDayTime(), 24_000L);
+            boolean night = dayPhase > 12_000L && dayPhase < 23_000L;
+            EmissionProfile profile = EmissionProfile.select("plains", intensity, night);
+            long worldSeed = client.level.getSeed();
+            if (windField == null || windSeed != worldSeed) {
+                windField = new WindField(worldSeed);
+                windSeed = worldSeed;
+            }
+            float[] w = windField.sample(client.player.getX(), client.player.getZ(), gameTime, CELLS.cells());
             int budget = cfg.particleBudget;
             int spawnCount = (int) (profile.rate() * Math.min(budget, 160) * 0.25f);
             for (int i = 0; i < spawnCount; i++) {
@@ -197,10 +204,6 @@ public final class AetherisClient implements ClientModInitializer {
         pendingBench = new BenchState(scene, frames, FrameClock.BUDGET.sampleCount());
         source.sendFeedback(Component.literal(
                 "Benchmarking " + scene.id() + " for " + frames + " frames..."));
-        return 1;
-    }
-}
-        "Benchmarking " + scene.id() + " for " + frames + " frames..."));
         return 1;
     }
 }
