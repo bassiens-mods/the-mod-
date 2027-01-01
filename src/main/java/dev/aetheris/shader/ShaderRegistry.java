@@ -61,7 +61,11 @@ public final class ShaderRegistry {
     }
 
     private static String requireString(JsonObject o, String key) {
-        if (!o.has(key)) throw new IllegalArgumentException("missing field: " + key);
+        if (!o.has(key) || o.get(key).isJsonNull()) throw new IllegalArgumentException("missing field: " + key);
         return o.get(key).getAsString();
+    }
+
+    private static String optString(JsonObject o, String key) {
+        return o.has(key) && !o.get(key).isJsonNull() ? o.get(key).getAsString() : null;
     }
 }

@@ -21,7 +21,7 @@ public final class WindField {
         float baseSpeed = 0.9f + 0.35f * (float) Math.sin(t * 0.031);
 
         // Slow spatial variation so nearby particles move coherently.
-        float spatial = (float) Math.sin(x * 0.0025 + t * 0.09) * Math.cos(z * 0.0021 - t * 0.07);
+        float spatial = (float) (Math.sin(x * 0.0025 + t * 0.09) * Math.cos(z * 0.0021 - t * 0.07));
         float speed = baseSpeed * (1.0f + 0.25f * spatial);
 
         // Storm cells rotate and accelerate local wind.
