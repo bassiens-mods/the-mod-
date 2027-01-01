@@ -52,7 +52,7 @@ jobs:
           code=$?
           tail -n 200 gradle.log
           if [ $code -ne 0 ]; then
-            grep -E "error:|FAILED|What went wrong|Could not|not found|Caused by" gradle.log | head -25 | while IFS= read -r line; do
+            grep -E "error:|FAILED|What went wrong|Could not|not found|Caused by|AssertionFailedError|expected:|but was:" gradle.log | head -40 | while IFS= read -r line; do
               clean=$(printf '%s' "$line" | tr -d '\r' | head -c 400)
               echo "::error title=Gradle failure::${clean}"
             done
