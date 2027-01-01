@@ -46,7 +46,18 @@ jobs:
           done
 
       - name: Build, unit tests & Mixin name validation
-        run: ./gradlew build validateMixinNames --stacktrace --no-daemon
+        run: |
+          set +e
+          ./gradlew build validateMixinNames --stacktrace --no-daemon > gradle.log 2>&1
+          code=$?
+          tail -n 200 gradle.log
+          if [ $code -ne 0 ]; then
+            grep -E "error:|FAILED|What went wrong|Could not|not found|Caused by" gradle.log | head -25 | while IFS= read -r line; do
+              clean=$(printf '%s' "$line" | tr -d '\r' | head -c 400)
+              echo "::error title=Gradle failure::${clean}"
+            done
+            exit $code
+          fi
 
       - name: Upload build artifacts
         if: always()
@@ -56,6 +67,7 @@ jobs:
           path: |
             build/libs/*.jar
             build/reports/tests/test/**
+            gradle.log
           if-no-files-found: warn
 
       - name: Draft release
